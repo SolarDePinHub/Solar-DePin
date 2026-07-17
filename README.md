@@ -1,5 +1,3 @@
-# Solar-DePin
-Whitepaper, roadmap, and technical documentation for Solar DePIN — sustainable, off-grid GPU computing powered by solar energy.
 # ☀️ Solar DePIN
 > **Sustainable, Autonomous, and Decentralized Infrastructure for the AI Era.**  
 > *Grand Finalist — Binance Labs Incubation Program*
