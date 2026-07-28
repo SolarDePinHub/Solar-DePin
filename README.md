@@ -27,7 +27,21 @@ We go beyond standard servers by developing our own specialized physical hardwar
 *   **The Prototype:** We are in the final stages of assembling and testing our first custom physical **Solar DePIN Node prototype**, set to be unveiled very soon.
 *   **Solar-Inverter Link:** An integrated microcontroller that natively communicates with inverter protocols without requiring complex third-party software setups.
 *   **Flexible Economic Architecture:** Our economic model is built to maximize profitability for solar owners without regulatory risks, utilizing secure node runner rewards.
-
+Concept:
+We are building a green, eco-friendly AI compute cluster consisting of 10 micro-nodes. Each node is a standalone, autonomous mini-server based on Intel N100 (or similar x86 Intel CPU/NPU with 16GB+ RAM). Combined, these 10 nodes form one distributed super-server powered by our 30kW solar energy architecture.
+Tasks for the First Physical Node (Proof of Concept):
+1. OS & Environment Setup:
+ Install Ubuntu Server 24.04 LTS.
+ Set up Docker + Docker Compose to run isolated AI workloads.
+1. AI Runtime (Model Inference):
+ Deploy Ollama or vLLM inside Docker to handle lightweight LLM models (e.g., Llama 3 8B, Phi-3, Qwen) utilizing Intel iGPU / OpenVINO acceleration.
+ Expose an API endpoint so this node can seamlessly connect to our central cluster/orchestrator.
+1. Inverter Integration (Modbus RTU):
+ Connect the node directly to our solar inverter via a USB-to-RS485 adapter using the Modbus RTU protocol.
+ Deploy a lightweight microservice (Python / Go) to poll live solar generation data and battery SoC (State of Charge).
+ Dynamic Load Balancing: Implement logic to adjust AI workloads based on solar power yield — when solar power is peak, maximize AI task processing; when generation drops, throttle tasks or switch to idle/standby mode.
+1. Monitoring Stack:
+ Install Prometheus Node Exporter to push hardware metrics (CPU load, RAM usage, core temps, Modbus connectivity status) to our primary server's Grafana dashboard.
 ---
 
 ## 🗺️ Product Roadmap
