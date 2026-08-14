@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar DePIN Node Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0a0e17; color: #e6f1ff; margin: 0; padding: 25px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e1e32; padding-bottom: 20px; margin-bottom: 30px; }
+  .node-title { font-size: 24px; font-weight: bold; margin: 0; }
+  .node-identity { color: #889ab0; font-size: 14px; margin-top: 5px; }
+  .header-actions { display: flex; align-items: center; gap: 15px; }
+  .status-badge {
+    background: rgba(0, 255, 128, 0.15); color: #00ff80; border: 1px solid #00ff80;
+    padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 14px;
+  }
+  .demo-btn {
+    background: #1e1e32; color: #00ff80; border: 1px solid #00ff80;
+    padding: 6px 14px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .demo-btn:hover { background: #00ff80; color: #0a0e17; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 25px; }
+  .card { background: #111802; border: 1px solid #1e1e32; border-radius: 12px; padding: 20px; }
+  .card h3 { margin-top: 0; color: #889ab0; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
+  .value { font-size: 32px; font-weight: bold; color: #fff; margin: 10px 0; }
+  .unit { font-size: 16px; color: #889ab0; }
+  .subtext { color: #889ab0; font-size: 12px; }
+  .code-box { background: #05080e; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 12px; word-break: break-all; color: #00ff80; border: 1px solid #1a2638; }
+  .code-label { color: #889ab0; font-weight: bold; margin-bottom: 4px; display: block; }
+  .verify-panel { display: flex; gap: 10px; margin-top: 15px; }
+  .verify-input { flex: 1; background: #05080e; border: 1px solid #1a2638; color: #fff; padding: 8px 12px; border-radius: 6px; font-family: monospace; font-size: 12px; }
+  .verify-btn { background: #00ff80; color: #0a0e17; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+  .verify-result { margin-top: 10px; font-weight: bold; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1 class="node-title"><span style="color: #ff1493;">☀️</span> Solar DePIN Node P2P</h1>
+      <div class="node-identity">Identity: <span id="node-addr" style="color:#00ff80">Loading...</span></div>
+    </div>
+    <div class="header-actions">
+      <button class="demo-btn" id="demo-toggle" onclick="toggleDemo()">⚡ Toggle 24h Demo Mode</button>
+      <div class="status-badge" id="status">ONLINE</div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h3>POTOCHNA GENERATION</h3>
+      <div class="value"><span id="power">0.0</span> <span class="unit">kW</span></div>
+      <div class="subtext">Max Capacity: 30.0 kW</div>
+    </div>
+    <div class="card">
+      <h3>SOLAR IRRADIANCE</h3>
+      <div class="value"><span id="irradiance">0.0</span> <span class="unit">W/m²</span></div>
+      <div class="subtext">Sun Status: <span id="sun-status" style="color:#00ff80">active</span></div>
+    </div>
+    <div class="card">
+      <h3>CLOUD COVER</h3>
+      <div class="value"><span id="clouds">0.0</span> <span class="unit">%</span></div>
+      <div class="subtext">Atmospheric obstruction</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 25px;">
+    <h3>PROOF-OF-YIELD CRYPTOGRAPHIC SIGNATURE & VERIFIER</h3>
+    <div class="code-box">
+      <span class="code-label">Payload:</span>
+      <div id="payload" style="margin-bottom: 10px;">-</div>
+      <span class="code-label">Signature (HMAC-SHA256):</span>
+      <div id="signature">-</div>
+    </div>
+    <div class="verify-panel">
+      <input type="text" id="verify-key-input" class="verify-input" value="solar-depin-secret-node-key-2026" placeholder="Secret Key for verification">
+      <button class="verify-btn" onclick="verifySignature()">Verify Proof</button>
+    </div>
+    <div id="verify-res" class="verify-result"></div>
+  </div>
+
+  <div class="card">
+    <h3>REAL-TIME GENERATION CURVE</h3>
+    <div style="position: relative; height:220px;">
+      <canvas id="chart"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+  let chart;
+  const powerData = [];
+  const labels = [];
+  let isDemo = false;
+
+  function initChart() {
+    const ctx = document.getElementById('chart').getContext('2d');
+    chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Power (kW)',
+          data: powerData,
+          borderColor: '#00ff80',
+          backgroundColor: 'rgba(0, 255, 128, 0.1)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { beginAtZero: true, max: 30, grid: { color: '#1e1e32' } },
+          x: { grid: { color: '#1e1e32' } }
+        }
+      }
+    });
+  }
+
+  async function toggleDemo() {
+    isDemo = !isDemo;
+    const btn = document.getElementById('demo-toggle');
+    btn.innerText = isDemo ? '☀️ Mode: 24h Fast Demo' : '⚡ Toggle 24h Demo Mode';
+    btn.style.background = isDemo ? '#00ff80' : '#1e1e32';
+    btn.style.color = isDemo ? '#0a0e17' : '#00ff80';
+    await fetch('/api/toggle-mode');
+  }
+
+  async function updateData() {
+    try {
+      const res = await fetch('/api/data');
+      const data = await res.json();
+      
+      document.getElementById('node-addr').innerText = data.node_address;
+      document.getElementById('power').innerText = data.metrics.current_power_kw;
+      document.getElementById('irradiance').innerText = data.metrics.solar_irradiance_wm2;
+      document.getElementById('clouds').innerText = data.metrics.cloud_cover_pct;
+      document.getElementById('sun-status').innerText = data.metrics.solar_irradiance_wm2 > 0 ? 'Daylight Generation' : 'Night Mode';
+      document.getElementById('payload').innerText = data.proof_of_yield.payload;
+      document.getElementById('signature').innerText = data.proof_of_yield.signature;
+
+      if (labels.length > 30) {
+        labels.shift();
+        powerData.shift();
+      }
+      labels.push(data.metrics.time_local || new Date().toLocaleTimeString());
+      powerData.push(data.metrics.current_power_kw);
+      chart.update();
+    } catch(e) {
+      console.error('Fetch error:', e);
+    }
+  }
+
+  async function verifySignature() {
+    const payload = document.getElementById('payload').innerText;
+    const currentSig = document.getElementById('signature').innerText;
+    const secret = document.getElementById('verify-key-input').value.trim();
+    const resDiv = document.getElementById('verify-res');
+
+    if (!secret) {
+      resDiv.style.color = '#ff4d4d';
+      resDiv.innerText = '❌ Будь ласка, введіть секретний ключ для перевірки.';
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ payload: payload, signature: currentSig, secret: secret })
+      });
+      const data = await res.json();
+      if (data.valid) {
+        resDiv.style.color = '#00ff80';
+        resDiv.innerText = '✅ Proof Validated! Криптографічний підпис повністю збігається з телеметрією ноди.';
+      } else {
+        resDiv.style.color = '#ff4d4d';
+        resDiv.innerText = '❌ Invalid Signature! Підпис не відповідає ключові або телеметрії.';
+      }
+    } catch(e) {
+      resDiv.style.color = '#ff4d4d';
+      resDiv.innerText = '❌ Помилка перевірки підпису.';
+    }
+  }
+
+  initChart();
+  updateData();
+  setInterval(updateData, 2000);
+</script>
+</body>
+</html>
