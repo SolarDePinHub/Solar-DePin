@@ -1,21 +1,23 @@
-version: "0.1"
-id: solar_depin_miner
-type: miner
-url: https://raw.githubusercontent.com/SolarDePinHub/Solar-DePin/main/node.py
+version: "1"
+kind: miner
+id: 7001
+slug: solar-depin-miner
+name: Solar DePIN Node
+description: Decentralized solar energy telemetry and GPU compute node for DePIN x AI on Solana.
+base_url: http://185.39.28.107:8000
 
-auth:
-  type: bearer
-  token_env_var: TELEGRAPH_API_KEY
+input_schema:
+  type: object
+  properties:
+    solar_watts:
+      type: number
+    battery_pct:
+      type: number
 
-inputs:
-  - name: solar_watts
-    type: number
-  - name: battery_pct
-    type: number
-
-signals:
-  - signal_name: solar_telemetry
-    interval: 300
-    sources:
-      - SOLAR_POWER_OUTPUT
-      - BATTERY_STATUS
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+    verified:
+      type: boolean
