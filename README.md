@@ -1,76 +1,272 @@
+<div align="center">
+
 # ☀️ Solar DePIN
-> **Sustainable, Autonomous, and Decentralized Infrastructure for the AI Era.**  
-> *Grand Finalist — Binance Labs Incubation Program*
+
+### Sun. Compute. Products. Proof.
+
+**A Ukrainian tech business built on its own solar energy, GPU compute and in‑house digital products.**
+In three months we grew from **one GPU server to three**, and we already earn our first commercial revenue from GPU rental.
+
+[![Binance Ukraine](https://img.shields.io/badge/Binance_Ukraine-Web3_Resilience_Lab-F0B90B?style=for-the-badge&logo=binance&logoColor=black)](https://www.youtube.com/watch?v=e4fdFJBUHRk)
+[![Made in Ukraine](https://img.shields.io/badge/Made_in-Ukraine-0057B7?style=for-the-badge)](https://solardepin.net)
+[![GPU](https://img.shields.io/badge/GPU-NVIDIA_RTX_3090-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](#-three-months-of-progress)
+[![Solar](https://img.shields.io/badge/Solar-30.42_kWp-FFB800?style=for-the-badge)](#-business-model-from-energy-to-compute-to-products)
+
+[Website](https://solardepin.net) · [GPU Hub](https://hub.solardepin.net) · [Demo Day video](https://www.youtube.com/watch?v=e4fdFJBUHRk) · [Telegram](https://t.me/mrvadimko)
+
+<img src="assets/solar-station.jpg" alt="Our 30.42 kWp solar station" width="720">
+
+</div>
 
 ---
 
-## 📄 Overview
+## 📊 At a glance
 
-**Solar DePIN** is a hardware-and-software ecosystem designed to bridge the gap between renewable energy systems and decentralized high-performance computing (DePIN/AI). By deploying custom, solar-optimized GPU nodes directly at commercial and residential solar power installations, we enable 100% green, zero-carbon, and highly cost-efficient cloud computing for the global AI/ML market.
+<div align="center">
 
----
+| **1 → 3** | **30.42 kWp** | **24/7** | **3.55 MWh** | **51.7 t CO₂** |
+|:---:|:---:|:---:|:---:|:---:|
+| GPU servers in 3 months | own solar station | servers online, with backup power | generated in July 2026 | avoided over the station's lifetime |
 
-## 🛠️ Our Active Technical Setup
+</div>
 
-We don’t just have a concept — we run a live, green technical setup:
-*   **Energy Generation:** 30kW Solar Power Station (PV Array) with a backup Uninterruptible Power Supply (UPS).
-*   **Inverter System:** Huawei SUN2000 with remote telemetry support.
-*   **Compute Node:** High-Performance Server running AMD Ryzen 7 CPUs and NVIDIA RTX 3090 / 4090 GPUs.
-*   **Containerization & OS:** Docker-based environment, Linux (Ubuntu LTS).
-*   **Monitoring & DevOps:** Prometheus + Grafana + Custom Watchdog script for 100% uptime.
+> In Ukraine, energy resilience is not an abstract topic. It is our everyday reality.
+> So we decided to build a tech business that combines **our own energy infrastructure, GPU compute and digital products**.
 
 ---
 
-## 🔌 Hardware R&D: Proprietary Solar DePIN Nodes
+## 🎥 Demo Day: Binance Ukraine Web3 Resilience Lab
 
-We go beyond standard servers by developing our own specialized physical hardware:
-*   **The Prototype:** We are in the final stages of assembling and testing our first custom physical **Solar DePIN Node prototype**, set to be unveiled very soon.
-*   **Solar-Inverter Link:** An integrated microcontroller that natively communicates with inverter protocols without requiring complex third-party software setups.
-*   **Flexible Economic Architecture:** Our economic model is built to maximize profitability for solar owners without regulatory risks, utilizing secure node runner rewards.
-Concept:
-We are building a green, eco-friendly AI compute cluster consisting of 10 micro-nodes. Each node is a standalone, autonomous mini-server based on Intel N100 (or similar x86 Intel CPU/NPU with 16GB+ RAM). Combined, these 10 nodes form one distributed super-server powered by our 30kW solar energy architecture.
-Tasks for the First Physical Node (Proof of Concept):
-1. OS & Environment Setup:
- Install Ubuntu Server 24.04 LTS.
- Set up Docker + Docker Compose to run isolated AI workloads.
-1. AI Runtime (Model Inference):
- Deploy Ollama or vLLM inside Docker to handle lightweight LLM models (e.g., Llama 3 8B, Phi-3, Qwen) utilizing Intel iGPU / OpenVINO acceleration.
- Expose an API endpoint so this node can seamlessly connect to our central cluster/orchestrator.
-1. Inverter Integration (Modbus RTU):
- Connect the node directly to our solar inverter via a USB-to-RS485 adapter using the Modbus RTU protocol.
- Deploy a lightweight microservice (Python / Go) to poll live solar generation data and battery SoC (State of Charge).
- Dynamic Load Balancing: Implement logic to adjust AI workloads based on solar power yield — when solar power is peak, maximize AI task processing; when generation drops, throttle tasks or switch to idle/standby mode.
-1. Monitoring Stack:
- Install Prometheus Node Exporter to push hardware metrics (CPU load, RAM usage, core temps, Modbus connectivity status) to our primary server's Grafana dashboard.
----
+On **4 December 2026** we presented our 3‑month results at the Demo Day of the **Web3 Resilience Lab** by **Binance Ukraine**.
 
-## 🗺️ Product Roadmap
+<div align="center">
 
-### 🟢 Phase 1: Foundation & Recognition (Q1 - Q2 2026)
-*   **Binance Labs:** Achieved Grand Finalist status in the incubation program.
-*   **Proof of Concept:** Successfully launched our live 30kW solar testbed with high-end RTX 3090 GPUs.
-*   **Stability Framework:** Integrated automated monitoring tools (Watchdog, Prometheus, Grafana).
+[![Watch the Demo Day on YouTube](https://img.youtube.com/vi/e4fdFJBUHRk/hqdefault.jpg)](https://www.youtube.com/watch?v=e4fdFJBUHRk)
 
-### 🟡 Phase 2: Prototyping & Integration (Q3 2026 — Current Phase)
-*   **Hardware:** Assembling and testing our first proprietary physical Solar DePIN Node prototype.
-*   **Akash Network:** Defending our Ecosystem Proposal to deploy solar-powered Akash nodes via our hub.
-*   **Solar Gateway:** Releasing the first stable software version to pull real-world metrics from Huawei inverters.
+**▶️ [Watch the full Demo Day on YouTube](https://www.youtube.com/watch?v=e4fdFJBUHRk)**
 
-### 🔵 Phase 3: Beta Testing & Partnerships (Q4 2026)
-*   **Closed Beta:** Rolling out the software to a select group of early solar home-system owners.
-*   **Dynamic Scaling:** Achieving fully automated, sun-cycle-dependent AI workload scaling in beta.
-*   **Hardware Partnerships:** Collaborating with components distributors to lower node production costs.
-
-### 🟣 Phase 4: Global Scaling & Economy (Q1 2027)
-*   **Mass Production:** Launching the first commercial batch of plug-and-play Solar DePIN nodes.
-*   **Multi-Inverter Support:** Adding compatibility for Fronius, Sungrow, Victron, and other top brands.
-*   **Economic Launch:** Finalizing and deploying the reward mechanism to incentivize green node operators.
+</div>
 
 ---
 
-## 🤝 What We Are Looking For
+## 🔁 Business model: from energy to compute to products
 
-We are actively seeking strategic cooperation in the following areas:
-1.  **Grants & Funding:** To purchase components, scale testing, and mass-produce our physical GPU nodes.
-2.  **Hardware Partnerships:** Strategic collaborations with solar inverter/panel manufacturers and hardware integrators.
-3.  **Ecosystem Collaborations:** Integrating our green computing power directly into decentralized cloud marketplaces (e.g., Akash Network).
+```mermaid
+flowchart LR
+    A["☀️ ENERGY<br/>Own solar station<br/>30.42 kWp"] --> B["🖥️ COMPUTE<br/>GPU servers on the<br/>station's site"]
+    B --> C["💸 REVENUE<br/>Long-term GPU rental<br/>with monthly payment"]
+    C --> D["📈 GROWTH<br/>Reinvest in new<br/>GPU servers"]
+    D --> B
+    B -.-> E["🧩 PRODUCTS<br/>Sol-AI · Nightspell<br/>AI Animation"]
+    E -.-> C
+```
+
+1. **Energy.** We own a 30.42 kWp solar station.
+2. **Compute.** Our GPU servers are installed on the station's site.
+3. **Revenue.** Today: long‑term rental of dedicated GPU capacity, paid monthly. Rented servers work only for their clients.
+4. **Products.** In parallel we build our own products (Sol‑AI, Nightspell, AI animation) on our own resources and know‑how, not on rented servers.
+5. **Growth.** Revenue is reinvested in new GPU servers, and the cycle repeats.
+
+> [!NOTE]
+> **Honest about power.** The solar station does not yet power the servers around the clock. At night we use the grid, and during blackouts we switch to backup power. We have no battery storage yet. We already have our own generation and working servers; the next step is to grow this system step by step.
+
+---
+
+## 🚀 Three months of progress
+
+<table>
+<tr>
+<td width="55%" valign="top">
+
+### Before the program: 1 server. Now: 3 servers.
+
+- **Two new GPU servers on NVIDIA RTX 3090** plus an extra power supply, bought with the first part of the grant.
+- **All three servers run 24/7** with backup power.
+- **Mentorship** helped us stay focused on growing the business instead of spreading ourselves thin.
+
+### Energy numbers
+
+| Metric | Value |
+|---|---|
+| Station capacity | **30.42 kWp** |
+| Generation, July 2026 (counted from 9 July) | **3.55 MWh** |
+| CO₂ avoided over the station's lifetime (inverter data) | **51.7 t** |
+| Estimated draw of one RTX 3090 server | ~450 W, ~350 kWh/month at full‑time load* |
+
+<sub>*Estimate; actual consumption depends on workload. Station figures describe the energy infrastructure, separately from server consumption.</sub>
+
+**Main result:** not just equipment bought with a grant. We tripled our infrastructure and built a base for commercial operations.
+
+</td>
+<td width="45%" valign="top" align="center">
+
+<img src="assets/gpu-server.jpg" alt="One of our GPU servers" width="300"><br>
+<sub>One of our GPU servers</sub>
+
+</td>
+</tr>
+</table>
+
+---
+
+## 💼 The business already works
+
+This is no longer an idea. **Our servers are rented out.**
+
+| Server | Status | Revenue |
+|---|---|---|
+| **#1** | Two months with a participant of an accelerator program, for a symbolic payment | 2,000 UAH in total |
+| **#2** | Separate paying tenant | approx. **$150 / month** |
+| **#3** | Separate paying tenant | approx. **$150 / month** |
+
+**Model:** long‑term rental of dedicated GPU capacity with monthly payment.
+
+> [!IMPORTANT]
+> Amounts are approximate. This is **rental revenue, not profit**: costs are not included. We do not disclose client data.
+
+<div align="center">
+
+<img src="assets/nvidia-smi.png" alt="nvidia-smi on our server: NVIDIA GeForce RTX 3090, 24 GB" width="820"><br>
+<sub>GPU status on our server (<code>nvidia-smi</code>): NVIDIA GeForce RTX 3090, 24 GB</sub>
+
+<br><br>
+
+<a href="https://hub.solardepin.net"><img src="assets/hub-website.jpg" alt="Solar DePIN Hub website" width="820"></a><br>
+<sub><a href="https://hub.solardepin.net">hub.solardepin.net</a></sub>
+
+</div>
+
+---
+
+## 🧭 What works, what we're building, what's next
+
+| | Direction | Status |
+|---|---|---|
+| 🟢 **Live, earning** | **GPU rental** | Servers #2 and #3 have separate paying tenants. Our only line with confirmed commercial rental and actual income. |
+| 🟡 **In development** | **Sol‑AI** | AI secretary for small businesses and personal use. Pilot: 3 manicure artists and 1 car service. Awaiting store review (Solana dApp Store, Google Play, Apple). No revenue yet. |
+| 🟡 **In development** | **Nightspell** | A magic game for Roblox. **Planned launch: 18 December 2026.** No revenue yet. |
+| 🟡 **In development** | **AI Animation Studio** | Our own animation production pipeline, to bring more people to our game. Not a commercial studio yet. |
+| 🔵 **Planned** | **3D figurines** | Figurines based on our game and cartoons. Not launched. |
+| 🔵 **Planned** | **Product monetization** | Commercializing Sol‑AI, Nightspell and animation: plans for now. |
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="assets/sol-ai.jpg" alt="Sol-AI app" width="380"><br><sub><b>Sol‑AI</b>: AI secretary</sub></td>
+<td align="center" width="50%"><img src="assets/nightspell.jpg" alt="Nightspell on Roblox" width="380"><br><sub><b>Nightspell</b>: magic game for Roblox, launching 18.12.2026</sub></td>
+</tr>
+</table>
+
+**Strategy:** GPU rental gives us the first commercial foundation. Our products should later diversify revenue and create extra demand for our own compute. We don't want to depend on renting out a few servers alone.
+
+---
+
+## 🔄 What we learned and what we changed
+
+| What was planned | What we do instead |
+|---|---|
+| **A node‑based model:** a network to collect and verify generation data from solar plants, with the idea of issuing certificates from that data. Legal requirements and licensing turned out more complex than expected, and we chose **not** to build a model with unresolved legal risks. | **Our own base:** our own infrastructure, GPU services for clients and our own products. Things we can control. |
+
+Looking ahead, we are exploring a **smart assistant for solar station owners**: not another monitoring app, but a helper that tracks regulatory changes, reminds about maintenance and panel cleaning, analyzes generation and warns about possible issues. This is a direction, not a product yet.
+
+> Our main takeaway: be ready to change plans when you see a more realistic path to results.
+
+---
+
+## 🌍 Ecosystem and programs
+
+| Program | Our involvement |
+|---|---|
+| 🟡 **Binance Ukraine · Web3 Resilience Lab** | 3‑month program, grant support for new GPU servers, Demo Day on 4 Dec 2026 |
+| 🟣 **DeltaV by Monad** | Solar DePIN is presented on DeltaV. Through the DeltaV Program we received **$5,000 in promotional credits** on the Fortytwo platform* |
+| 🟢 **Solana School** | Completed |
+| 🧑‍🤝‍🧑 **Superteam Ukraine** | Full member |
+| 🔬 **IEEE ClimateChain** | Took part in its activities |
+| 🇩🇪 **MunichTech EXPO** | Participated |
+
+<sub>*Promotional credits for the Fortytwo platform: not a cash grant, not an investment and not company revenue.</sub>
+
+---
+
+## 🤝 We're looking for partners
+
+### 1. GPU infrastructure: our top priority
+
+We have a working station, three GPU servers running 24/7, paying tenants for servers #2 and #3, and hands‑on operating experience. Now we want to move to a larger scale to serve more clients and grow revenue.
+
+| Format | What we're open to |
+|---|---|
+| 💰 **Investors and strategic partners** | Financing new GPU servers, or a revenue‑sharing partnership |
+| 🏛️ **Grants and accelerators** | Support to expand infrastructure without selling equity |
+| 🔧 **Hardware suppliers** | Discounts, deferred payment, leasing, equipment in exchange for a share of revenue |
+
+> We are not asking for money for an untested idea. **We want to scale what already works.** Investment is not the only path: we are also ready to grow step by step from our own revenue.
+
+### 2. Products and visibility
+
+To find users for our products, we're looking for:
+
+- Web3, AI and tech media
+- PR specialists and communication partners
+- Conferences, podcasts and tech events
+- Web3, AI and DePIN community leaders
+- Tech bloggers and content creators
+- Partners for product promotion and distribution
+
+**What we offer:** interviews and public case studies, demos of our real infrastructure, live demos of Sol‑AI and Nightspell, joint content, AMAs and talks, and the story of building a tech business in Ukraine.
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Own solar station, 30.42 kWp
+- [x] Infrastructure tripled: 1 → 3 GPU servers, running 24/7 with backup power
+- [x] First paying GPU tenants
+- [x] Demo Day, Binance Ukraine Web3 Resilience Lab (4 Dec 2026)
+- [ ] **Nightspell launch on Roblox: 18 December 2026**
+- [ ] Sol‑AI: finish the pilot and store reviews
+- [ ] Scale GPU capacity with investors, grants and hardware partners
+- [ ] Grow the energy system step by step
+- [ ] AI Animation Studio pipeline for Nightspell content
+- [ ] 3D figurines based on our game and cartoons
+- [ ] Explore a smart assistant for solar station owners
+
+---
+
+## 🗂️ Repository contents
+
+| File | What it is |
+|---|---|
+| `README.md` | This overview |
+| `assets/` | Photos and screenshots from our 3‑month report |
+| `Solar DePIN Whitepaper & Roadmap.pdf` | Earlier whitepaper and roadmap |
+| `node.py`, `config.yaml`, `telegraph_wrapper.py`, `node.log` | Early R&D: solar telemetry node prototype |
+| `index.html` | Early R&D: node dashboard |
+| `SolarYieldVerifier.sol` | Early R&D: smart contract for verifying solar yield |
+
+<sub>The node and verification code comes from our earlier node‑based model, which we paused because of licensing and legal requirements (see <a href="#-what-we-learned-and-what-we-changed">What we learned</a>). We keep it as part of the project's history.</sub>
+
+---
+
+## 📬 Contact
+
+<div align="center">
+
+**Let's build this together.** We're open to new partnerships and joint opportunities.
+
+**Vadym Bilobrovets**, founder of Team Solar DePIN, Ukraine
+
+[![Telegram](https://img.shields.io/badge/Telegram-@mrvadimko-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/mrvadimko)
+[![Website](https://img.shields.io/badge/Website-solardepin.net-FFB800?style=for-the-badge)](https://solardepin.net)
+[![Hub](https://img.shields.io/badge/GPU_Hub-hub.solardepin.net-111111?style=for-the-badge)](https://hub.solardepin.net)
+
+</div>
+
+### 🙏 Thanks
+
+To our mentor **Maksym Semenchuk**, to **Oleh Bevz**, to the **Web3 Resilience Lab** team and to **Binance Ukraine**.
+
+---
+
+<div align="center">
+<sub>Licensed under the <a href="LICENSE">Apache License 2.0</a>. Built in Ukraine 🇺🇦 under the sun ☀️</sub>
+</div>
