@@ -245,6 +245,8 @@ To find users for our products, we're looking for:
 
 <sub>The node and verification code comes from our earlier node‑based model, which we paused because of licensing and legal requirements (see <a href="#-what-we-learned-and-what-we-changed">What we learned</a>). We keep it as part of the project's history.</sub>
 
+**Running the node prototype:** `node.py` reads its signing secret from the `SOLAR_NODE_SECRET` environment variable. Copy `.env.example` to `.env` (ignored by git) or export the variable, then set your own host in `config.yaml` in place of `YOUR_NODE_HOST`.
+
 ---
 
 ## 📬 Contact

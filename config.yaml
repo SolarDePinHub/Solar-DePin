@@ -4,7 +4,7 @@ id: 7001
 slug: solar-depin-miner
 name: Solar DePIN Node
 description: Decentralized solar energy telemetry and GPU compute node for DePIN x AI on Solana.
-base_url: http://185.39.28.107:8000
+base_url: http://YOUR_NODE_HOST:8000
 
 input_schema:
   type: object

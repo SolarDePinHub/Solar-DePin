@@ -8,7 +8,11 @@ import hmac
 import os
 
 PORT = 8000
-NODE_SECRET_RAW = "solar-depin-secret-node-key-2026"
+# The node secret is read from the environment, never stored in the code.
+# Set it before starting the node, e.g. `export SOLAR_NODE_SECRET=...` or via a .env file.
+NODE_SECRET_RAW = os.environ.get("SOLAR_NODE_SECRET")
+if not NODE_SECRET_RAW:
+    raise SystemExit("SOLAR_NODE_SECRET is not set. See .env.example.")
 NODE_PRIVATE_KEY = hashlib.sha256(NODE_SECRET_RAW.encode()).hexdigest()
 is_demo_mode = False
 demo_sim_hour = 6.0
